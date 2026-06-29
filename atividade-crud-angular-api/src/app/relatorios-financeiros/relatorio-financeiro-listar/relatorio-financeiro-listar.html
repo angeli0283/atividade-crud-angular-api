@@ -1,0 +1,32 @@
+<div class="list-header">
+  <h1>Relatórios Financeiros</h1>
+  <a routerLink="/relatorios-financeiros/cadastrar" class="btn-cadastrar">Cadastrar</a>
+</div>
+
+<table>
+    <thead>
+        <th>Titulo</th>
+        <th>Tipo</th>
+        <th>Valor total</th>
+        <th>Data de emissão</th>
+        <th>Responsavel</th>
+        <th></th>
+    </thead>
+    <tbody>
+        @for(relatorio of relatoriosFinanceiros(); track relatorio.id){
+            <tr>
+                <td>{{relatorio.titulo}}</td>
+                <td>{{relatorio.tipo}}</td>
+                <td>R${{relatorio.valorTotal}}</td>
+                <td>{{relatorio.dataEmissao}}</td>
+                <td>{{relatorio.responsavel}}</td>
+                <td>
+                    <a class="editar" routerLink="/relatorios-financeiros/editar/{{relatorio.id}}">Editar</a>
+                    <button class="apagar" (click)="apagar(relatorio.id)">Apagar</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<span>Total de relatórios: <span class="total">{{relatoriosFinanceiros().length}}</span></span>

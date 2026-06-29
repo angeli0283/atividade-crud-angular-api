@@ -1,0 +1,50 @@
+<div class="cadastrar-wrapper">
+  <div class="cadastrar-card">
+
+    <div class="cadastrar-header">
+      <div class="cadastrar-icon"></div>
+      <div>
+        <h1>Editar Relatório Financeiro</h1>
+        <p>Preencha os dados para registrar um novo relatório</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group full">
+        <label for="titulo">Título do Relatório</label>
+        <input type="text" [(ngModel)]="relatorioFinanceiro().titulo"
+          id="titulo" placeholder="Ex: Balanço anual 2024">
+      </div>
+
+      <div class="form-group">
+        <label for="tipo">Tipo</label>
+        <input type="text" [(ngModel)]="relatorioFinanceiro().tipo"
+          id="tipo" placeholder="Ex: Receita">
+      </div>
+
+      <div class="form-group">
+        <label for="dataEmissao">Data de Emissão</label>
+        <input type="date" [(ngModel)]="relatorioFinanceiro().dataEmissao"
+          id="dataEmissao">
+      </div>
+
+      <div class="form-group">
+        <label for="responsavel">Responsável</label>
+        <input type="text" [(ngModel)]="relatorioFinanceiro().responsavel"
+          id="responsavel" placeholder="Nome do responsável">
+      </div>
+
+      <div class="form-group">
+        <label for="valorTotal">Valor Total</label>
+        <input type="number" [(ngModel)]="relatorioFinanceiro().valorTotal"
+          id="valorTotal" placeholder="0,00">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-cancelar" routerLink="/relatorios-financeiros">Cancelar</button>
+      <button class="btn-salvar" (click)="salvar()">Salvar</button>
+    </div>
+
+  </div>
+</div>
